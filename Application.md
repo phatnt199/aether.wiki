@@ -109,11 +109,15 @@ Read more: https://loopback.io/doc/en/lb4/Mixin.html
 
 [Application Mixins](https://github.com/phatnt199/lb-infra/tree/main/src/mixins)
 
+<hr>
+
 ### Datasources:
 
 Read more: https://loopback.io/doc/en/lb4/DataSource.html
 
 [Base DataSources](https://github.com/phatnt199/lb-infra/tree/main/src/datasources)
+
+<hr>
 
 ### Repositories:
 
