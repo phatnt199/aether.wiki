@@ -1,10 +1,8 @@
-Welcome to the lb-infra wiki!
-
 ## HUGE THANKS TO [@StrongLoop](https://x.com/strongloop) team
 
 <img src="https://raw.githubusercontent.com/loopbackio/loopback.io/gh-pages/images/branding/logo/blue/loopback-sm.png" alt="LoopBack4 logo" width="400"/>
 
-## Loopback 4 Infrastructure
+### Welcome to the lb-infra wiki!
 
 Require to pre-setup ENV:
 
@@ -31,3 +29,6 @@ APP_ENV_POSTGRES_USERNAME
 APP_ENV_POSTGRES_PASSWORD
 APP_ENV_POSTGRES_DATABASE
 ```
+
+<hr>
+### Please refer each pages in wiki for more details!
