@@ -15,7 +15,7 @@ Visual (\*) for the path is mentioned:
 
 <hr>
 
-Content: migration-processes.ts
+Content: `migration-processes.ts`
 
 ```ts
 import { ApplicationKeys } from "@/common";
@@ -57,6 +57,8 @@ export const getMigrateProcesses = async (): Promise<{
 ```
 
 <hr>
+
+Content: migrate.ts
 
 ```ts
 import { getMigrateProcesses } from "@/migrations/migration-processes";
