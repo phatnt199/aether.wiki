@@ -1,6 +1,4 @@
-## Authentication Component
-
-# By default, Infra provide JWT authentication
+By default, Infra provide JWT authentication
 
 ```ts
 class MyApplication extends DefaultRestApplication {
@@ -29,7 +27,7 @@ class MyApplication extends DefaultRestApplication {
 
 <hr>
 
-# Enable OAuth2 - Provider configuration
+#### Enable OAuth2 - Provider configuration
 
 [Configure options](https://github.com/phatnt199/lb-infra/blob/main/src/components/authenticate/types.ts#L45)
 
@@ -67,7 +65,7 @@ class MyApplication extends DefaultRestApplication {
 
 <hr>
 
-# Enable OAuth2 - Client configuration
+#### Enable OAuth2 - Client configuration
 
 ```ts
 
