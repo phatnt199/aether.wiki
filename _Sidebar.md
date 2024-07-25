@@ -1,1 +1,1 @@
-https://minimaltek.com
+Minimal Technology Vietnam
