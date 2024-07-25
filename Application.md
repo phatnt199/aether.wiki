@@ -1,4 +1,3 @@
-
 ## The highest level of Lb-infra is `Application`
 
 ### Application:
@@ -58,7 +57,94 @@ classDiagram
     class MyApplication { }
 ```
 
-<i> -> We have to extends from 1 of those classes to create a new application.</i>
+<hr>
+
+### Models:
+
+#### Base Models:
+
+Base models which extends default models: [Base Application Models](https://github.com/phatnt199/lb-infra/blob/main/src/base/base.model.ts)
+
+#### Enhanced Custom Models from Base Models:
+
+Instead of create models by hand we have:
+
+- `defineUser()`: return User model.
+- `defineRole()`: return Role model.
+- `definePermission()`: return Permission model.
+- `definePermissionMapping()`: return PermissionMapping model.
+- `defineUserRole()`: return UserRole model extends `PrincipalMixin` with principal class is Role.
+
+##### 2. Usage enhanced models:
+
+1. You can define models based on 5 function defined above.
+2. You can reuse the models which implemented from 5 those above.
+
+```ts
+// An example of using one of 5 function defined models before.
+// user-role.model.ts which implemented defineUserRole()
+const BaseUserRole = defineUserRole();
+
+@model({
+  settings: {
+    postgresql: {
+      schema: "public",
+      table: "UserRole",
+    },
+    hiddenProperties: ["createdAt", "modifiedAt"],
+  },
+})
+export class UserRole extends BaseUserRole {
+  constructor(data?: Partial<UserRole>) {
+    super(data);
+  }
+}
+```
+
+<hr>
+
+### Mixins:
+
+Read more: https://loopback.io/doc/en/lb4/Mixin.html
+
+[Application Mixins](https://github.com/phatnt199/lb-infra/tree/main/src/mixins)
+
+### Datasources:
+
+Read more: https://loopback.io/doc/en/lb4/DataSource.html
+
+[Base DataSources](https://github.com/phatnt199/lb-infra/tree/main/src/datasources)
+
+### Repositories:
+
+Read more: https://loopback.io/doc/en/lb4/Repository.html
+
+[Base Repositories](https://github.com/phatnt199/lb-infra/blob/main/src/base/base.repository.ts)
+
+<hr>
+
+### Services:
+
+Read more: https://loopback.io/doc/en/lb4/Service.html
+
+[Base DataSources](https://github.com/phatnt199/lb-infra/tree/main/src/base/base.service.ts)
+
+Example creating service
+
+```ts
+export class MyService extends BaseService {
+  constructor(
+    @inject("<injection_key>") private instance: InjectionableClass,
+    // More injections
+  ) {
+    super({ scope: MyService.name });
+  }
+
+  // extends methods
+}
+```
+
+<hr>
 
 #### Usage Application with DefaultRestApplication:
 
@@ -69,6 +155,86 @@ class MyApplication extends DefaultRestApplication {
   constructor(serverOptions: ApplicationConfig = {}) {
     super({ serverOptions });
   }
+
+  configureRepositories() {
+    this.logger.info('[configureRepositories] Initializing application repositories...');
+    this.repository(RepositoryClass)
+    ...
+  }
+
+  configureServices() {
+    this.logger.info('[configureServices] Initializing application services...');
+    this.service(ServiceClass);
+    ...
+  }
+
+  configureSecurity() {
+    this.logger.info('[configureSecurity] Initializing application security...');
+
+    // Security - Authentication
+    this.bind<string>(AuthenticateKeys.APPLICATION_SECRET).to(App.SECRET);
+    this.bind<IAuthenticateTokenOptions>(AuthenticateKeys.TOKEN_OPTIONS).to({
+      tokenSecret: Authentication.ACCESS_TOKEN_SECRET,
+      tokenExpiresIn: Authentication.ACCESS_TOKEN_EXPIRES_IN,
+      refreshSecret: Authentication.REFRESH_TOKEN_SECRET,
+      refreshExpiresIn: Authentication.REFRESH_TOKEN_EXPIRES_IN,
+    });
+    this.component(AuthenticateComponent);
+
+    // Security - Authorization
+    this.bind(AuthorizerKeys.AUTHORIZE_DATASOURCE).toInjectable(PostgresDataSource);
+    this.component(AuthorizeComponent);
+
+    this.bind(AuthorizerKeys.ALWAYS_ALLOW_ROLES).to([FullAuthorizationRoles.SUPER_ADMIN, FullAuthorizationRoles.ADMIN]);
+    this.bind(AuthorizerKeys.CONFIGURE_OPTIONS).to({
+      confPath: path.resolve(__dirname, 'authorize_model.conf'),
+      useCache: false,
+    });
+  }
+
+  staticConfigure(): void {
+    this.static('/', path.join(__dirname, '../public'));
+  }
+
+  getProjectRoot(): string {
+    return __dirname;
+  }
+
+  configureMiddlewares() {
+    this.logger.info('[configureMiddlewares] Initializing application middlewares...');
+  }
+
+  preConfigure(): void {
+    super.preConfigure();
+
+    // Datasources
+    this.dataSource(PostgresHistoryDataSource);
+
+    // Middlewares
+    this.configureMiddlewares();
+
+    // Repositories
+    this.configureRepositories();
+
+    // Services
+    this.configureServices();
+
+    // Security
+    this.configureSecurity();
+
+    // Saga
+    SagaHelper.getInstance();
+  }
+
+  postConfigure(): void {
+    // Explorer
+    this.configure(RestExplorerBindings.COMPONENT).to({
+      path: '/explorer',
+      indexTitle: 'API Explorer',
+    });
+    this.component(RestExplorerComponent);
+  }
+}
 
 //Run application
 const serverProps = {
@@ -107,6 +273,7 @@ const runApplication = async () => {
   applicationContext.bind(BindingKeys.APPLICATION_INSTANCE).to(app);
 
   logger.info(' Getting ready to start up %s Application...', applicationName);
+
   await app.boot();
   await app.start();
 
@@ -116,233 +283,5 @@ const runApplication = async () => {
   logger.info(' Server URL: %s', url);
   logger.info(' Log folder: %s', logFolder);
   return app;
-};
-```
-
-### Models:
-
-#### Base Models:
-
-We have a set of base models which **enhanced** default models of Loopback4:
-
-- **BaseEntity**: extends class `Entity` by default of Loopback 4
-
-```ts
-class BaseEntity extends Entity {}
-```
-
-- **BaseIdEntity**: extends class `BaseEntity`, override property `id` with type `number` and `generated: true`
-
-```ts
-class BaseIdEntity extends BaseEntity {
-  @property({ type: 'number', id: true, generated: true })
-  id: number;
-}
-```
-
-- **BaseStringIdEntity**: extends `BaseEntity`, override id with type `string` and `generated: true`
-
-```ts
-class BaseStringIdEntity extends BaseEntity {
-  @property({ type: 'string', id: true })
-  id: string;
-}
-```
-
-- **BaseKVEntity**: extends `BaseEntity` property `type: object`, `payload: any`
-
-```ts
-class BaseKVEntity extends BaseEntity {
-  @property({ type: 'object' })
-  payload: any;
-}
-```
-
-- **BaseTzEntity**: extends `TzMixin`, input of `TzMixin` is `BaseIdEntity` class
-
-```ts
-class BaseTzEntity extends TzMixin(BaseIdEntity) {}
-```
-
-- **BaseUserAuditTzEntity**: extends `UserAuditMixin`, input of `UserAuditMixin` is `BaseTzEntity` class
-
-```ts
-class BaseUserAuditTzEntity extends UserAuditMixin(BaseTzEntity) {}
-```
-
-- **BaseUserAuditTzEntity**: extends `DataTypeMixin`, input of `DataTypeMixin` is `BaseTzEntity` class
-
-```ts
-class BaseDataTypeTzEntity extends DataTypeMixin(BaseTzEntity) {}
-```
-
-- **BaseTextSearchTzEntity**: extends `TextSearchMixin`, input of `TextSearchMixin` is `BaseTzEntity` class
-
-```ts
-class BaseTextSearchTzEntity extends TextSearchMixin(BaseTzEntity) {}
-```
-
-#### Enhanced Custom Models from Base Models:
-
-Instead of create models by hand we have:
-
-- `defineUser()`: return User model.
-- `defineRole()`: return Role model.
-- `definePermission()`: return Permission model.
-- `definePermissionMapping()`: return PermissionMapping model.
-- `defineUserRole()`: return UserRole model extends `PrincipalMixin` with principal class is Role.
-
-##### 2. Usage enhanced models:
-
-1. You can define models based on 5 function defined above.
-2. You can reuse the models which implemented from 5 those above.
-
-```ts
-// An example of using one of 5 function defined models before.
-// user-role.model.ts which implemented defineUserRole()
-const BaseUserRole = defineUserRole();
-
-@model({
-  settings: {
-    postgresql: {
-      schema: 'public',
-      table: 'UserRole',
-    },
-    hiddenProperties: ['createdAt', 'modifiedAt'],
-  },
-})
-export class UserRole extends BaseUserRole {
-  constructor(data?: Partial<UserRole>) {
-    super(data);
-  }
-}
-```
-
-<hr>
-
-### Mixins:
-
-Read more on: https://loopback.io/doc/en/lb4/Mixin.html
-
-#### These Mixins are useful to define models
-
-1.  Timezone Mixin (`TzMixin`) has 2 properties:
-
-- This mixin will include 2 properties is create_adt, modified_at as default
-- You can pass, your model to extends 2 those properties from TZMixin
-
-2. Text-Search Mixin (`TextSearchMixin`) has 1 properties:
-
-- textSearch?: string
-
-```ts
-const TextSearchMixin = <E extends MixinTarget<Entity>>(superClass: E) => {
-  class Mixed extends superClass {
-    @property({
-      type: 'string',
-      hidden: true,
-      postgresql: {
-        columnName: 'text_search',
-        dataType: 'text',
-      },
-    })
-    textSearch?: string;
-  }
-  return Mixed;
-};
-```
-
-3. Principal Mixin (`PrincipalMixin`) has 2 properties:
-
-- `principalType`?: string -> the parent you will refer
-- `principalId`?: IdType ->the parent id of the table you extends
-
-```ts
-// Example:
-class UserRole extends PrincipalMixin(BaseTzEntity, 'Account', 'number') {
-  @belongsTo(
-    () => User,
-    { keyFrom: 'userId' },
-    {
-      postgresql: {
-        columnName: 'user_id',
-      },
-    },
-  )
-  userId: NumberIdType;
-
-  constructor(data?: Partial<UserRole>) {
-    super(data);
-  }
-}
-```
-
-The result of migrate this model will be:
-
-Table: `UserRole`
-id | create_at | modified_at | principle_type | principle_id | user_id
---- | --- | --- | --- |--- |---
-1|2023-12-15 08:50:49.019000 +00:00|2023-12-15 10:44:25.348000 +00:00|Role|35|2
-
-Description:
-
-- UserRole id 1 we have a principle type is `Role` that means we have the link from `UserRole` -> `Role` and the `role_id` is 35 for `user_id`: 2
-
-4. User audit Mixin (`UserAuditMixin`) :
-5. Date type Mixin (`DataTypeMixin`) has properties:
-
-- tValue?: string
-- nValue?: number
-- jValue?: any --> property type `object`
-- bValue?: number[] --> property type `Buffer`
-- dataType?: string
-
-```ts
-const DataTypeMixin = <E extends MixinTarget<Entity>>(superClass: E) => {
-  class Mixed extends superClass {
-    @property({
-      type: 'string',
-      postgresql: {
-        columnName: 't_value',
-        dataType: 'text',
-      },
-    })
-    tValue?: string;
-
-    @property({
-      type: 'number',
-      postgresql: { columnName: 'n_value' },
-    })
-    nValue?: number;
-
-    @property({
-      type: 'object',
-      postgresql: {
-        columnName: 'j_value',
-        dataType: 'jsonb',
-      },
-    })
-    jValue?: any;
-
-    @property({
-      type: 'buffer',
-      postgresql: {
-        columnName: 'b_value',
-        dataType: 'bytea',
-      },
-    })
-    bValue?: number[];
-
-    @property({
-      type: 'string',
-      postgresql: {
-        columnName: 'data_type',
-        dataType: 'text',
-      },
-    })
-    dataType?: string;
-  }
-
-  return Mixed;
 };
 ```
