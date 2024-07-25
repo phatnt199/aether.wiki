@@ -89,7 +89,7 @@ class MyApplication extends DefaultRestApplication {
     registerOAuth2Strategy(this, {
       strategyName: '<authenticate_strategy_name>',
       authenticateUrl: '<authenticate_provider_url>',
-      authenticatePath: '<authenticate_provider_path>', // By default: /auth/who-am-o
+      authenticatePath: '<authenticate_provider_path>', // By default: /auth/who-am-i
     })
 
     this.component(AuthenticateComponent);
