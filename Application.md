@@ -4,12 +4,15 @@
 # Application
 APP_ENV_APPLICATION_NAME
 APP_ENV_APPLICATION_TIMEZONE
-APP_ENV_DATASOURCE_NAME
-APP_ENV_APPLICATION_DS_MIGRATION
-APP_ENV_APPLICATION_DS_AUTHORIZE
-APP_ENV_LOGGER_FOLDER_PATH
 APP_ENV_APPLICATION_SECRET
 APP_ENV_APPLICATION_ROLES
+
+APP_ENV_LOGGER_FOLDER_PATH
+
+APP_ENV_DATASOURCE_NAME
+
+APP_ENV_APPLICATION_DS_MIGRATION
+APP_ENV_APPLICATION_DS_AUTHORIZE
 
 # Server
 APP_ENV_SERVER_HOST
@@ -112,10 +115,10 @@ const BaseUserRole = defineUserRole();
 @model({
   settings: {
     postgresql: {
-      schema: "public",
-      table: "UserRole",
+      schema: 'public',
+      table: 'UserRole',
     },
-    hiddenProperties: ["createdAt", "modifiedAt"],
+    hiddenProperties: ['createdAt', 'modifiedAt'],
   },
 })
 export class UserRole extends BaseUserRole {
@@ -162,7 +165,7 @@ Example creating service
 ```ts
 export class MyService extends BaseService {
   constructor(
-    @inject("<injection_key>") private instance: InjectionableClass,
+    @inject('<injection_key>') private instance: InjectionableClass,
     // More injections
   ) {
     super({ scope: MyService.name });

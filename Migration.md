@@ -61,27 +61,23 @@ export const getMigrateProcesses = async (): Promise<{
 Content: migrate.ts
 
 ```ts
-import { getMigrateProcesses } from "@/migrations/migration-processes";
-import {
-  applicationLogger,
-  migration,
-  ViewAuthorizePolicy,
-} from "@tanphat199/lb-infra";
-import { SASApplication } from "./application";
+import { getMigrateProcesses } from '@/migrations/migration-processes';
+import { applicationLogger, migration, ViewAuthorizePolicy } from '@tanphat199/lb-infra';
+import { SASApplication } from './application';
 
 const ignoreModels = [
   // name of all ignore to migrates models
 ];
 
 export const migrate = async (args: string[]) => {
-  const existingSchema = args.includes("--rebuild") ? "drop" : "alter";
+  const existingSchema = args.includes('--rebuild') ? 'drop' : 'alter';
 
   const processes = await getMigrateProcesses();
   const application = new Application();
   await application.boot();
 
   // clean up
-  if (existingSchema === "alter") {
+  if (existingSchema === 'alter') {
     await migration(application, processes.cleanUps);
   }
 
@@ -96,7 +92,7 @@ migrate(process.argv)
   .then(() => {
     process.exit(0);
   })
-  .catch((error) => {
+  .catch(error => {
     console.error(error);
     process.exit(1);
   });
