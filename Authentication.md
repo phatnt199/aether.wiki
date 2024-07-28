@@ -25,7 +25,7 @@ class MyApplication extends DefaultRestApplication {
 
 ```
 
-With this binding, application will have 4 default controllers
+With this binding, application will have 4 default controller (`BaseAuthController`) authentication endpoints:
 
 ```
 <base_path>/auth/who-am-i
@@ -34,9 +34,9 @@ With this binding, application will have 4 default controllers
 /base_path>/auth/change-password
 ```
 
-These endpoints required an implemetation of `IAuthService` (default key: 'services.UserService')
+These endpoints required an implemetation of `IAuthService` (default key: `'services.UserService'`)
 
-Custom binding:
+Custom binding: [Rest configure options](https://github.com/phatnt199/lb-infra/blob/main/src/components/authenticate/types.ts#L23)
 
 ```ts
 this.bind<IAuthenticateRestOptions>(AuthenticateKeys.REST_OPTIONS).to({
@@ -53,7 +53,7 @@ this.bind<IAuthenticateRestOptions>(AuthenticateKeys.REST_OPTIONS).to({
 
 #### Enable OAuth2 - Provider configuration
 
-[Configure options](https://github.com/phatnt199/lb-infra/blob/main/src/components/authenticate/types.ts#L45)
+[OAuth2 configure options](https://github.com/phatnt199/lb-infra/blob/main/src/components/authenticate/types.ts#L45)
 
 ```ts
 class MyApplication extends DefaultRestApplication {
@@ -89,7 +89,7 @@ class MyApplication extends DefaultRestApplication {
 
 **NOTICE:**
 
-For `/sign-in` endpoint, `clientId` parameter in body is required!
+For `/sign-in` endpoint, `clientId` parameter in request body is required!
 
 <hr>
 
