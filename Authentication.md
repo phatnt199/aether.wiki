@@ -25,6 +25,30 @@ class MyApplication extends DefaultRestApplication {
 
 ```
 
+With this binding, application will have 4 default controllers
+
+```
+<base_path>/auth/who-am-i
+/base_path>/auth/sign-up
+/base_path>/auth/sign-in
+/base_path>/auth/change-password
+```
+
+These endpoints required an implemetation of `IAuthService` (default key: 'services.UserService')
+
+Custom binding:
+
+```ts
+this.bind<IAuthenticateRestOptions>(AuthenticateKeys.REST_OPTIONS).to({
+  restPath: "/custom-auth",
+  serviceKey: "services.AuthService",
+  signInRequest: SignInRequest,
+  signUpRequest: SignUpRequest,
+  changePasswordRequest: ChangePasswordRequest,
+  requireAuthenticatedSignUp: false,
+});
+```
+
 <hr>
 
 #### Enable OAuth2 - Provider configuration
@@ -62,6 +86,10 @@ class MyApplication extends DefaultRestApplication {
 }
 
 ```
+
+**NOTICE:**
+
+For `/sign-in` endpoint, `clientId` parameter in body is required!
 
 <hr>
 
