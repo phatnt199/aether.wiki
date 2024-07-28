@@ -1,7 +1,4 @@
-[1. Socket IO Server](#socket-io-server)
-[2. Socket TCP Client](#socket-tcp-client)
-
-#### Socket IO Server
+### Socket IO Server
 
 ##### Configure Redis
 
@@ -141,7 +138,7 @@ socketIOInstance.send({
 
 <hr>
 
-#### Socket TCP Client
+### Socket TCP Client
 
 [Configure options](https://github.com/phatnt199/lb-infra/blob/main/src/helpers/network-tcp-client.helper.ts#L7)
 
