@@ -103,29 +103,35 @@ For customization, you can binding your own `views` folder by overriding env:
 
 `APP_ENV_OAUTH2_VIEW_FOLDER=<your_own_views_folder>`
 
-Required: 
+_Required:_
 
 Customized `views` folders have to have 2 pages:
 
+```
 .
 └── <your_own_views_folder>
     └── pages
         └── auth.ejs
         └── error.ejs
+```
 
 1. `auth.ejs` view:
-    - Required a form with action `<basePath>/oauth2/auth`
-    - 4 parameters: `username`, `password`, `token` and `redirectUrl`
 
-    Ps:
-    - GET controller will provide: `title`, `action` (form action), `c` (token) and `r` (redirectUrl) though `payload` object
-    [Default auth.ejs](https://github.com/phatnt199/lb-infra/blob/main/src/components/authenticate/views/pages/auth.ejs)
+   - Required a form with action `<basePath>/oauth2/auth`
+   - 4 parameters: `username`, `password`, `token` and `redirectUrl`
+
+   > Ps:
+
+   - GET controller will provide: `title`, `action` (form action), `c` (token) and `r` (redirectUrl) though `payload` object
+   - [Default auth.ejs](https://github.com/phatnt199/lb-infra/blob/main/src/components/authenticate/views/pages/auth.ejs)
 
 2. `error.ejs`
-    - Required `message` only
-    
-    Ps:
-    [Default error.ejs](https://github.com/phatnt199/lb-infra/blob/main/src/components/authenticate/views/pages/error.ejs)
+
+   - Required `message` only
+
+   > Ps:
+
+   - [Default error.ejs](https://github.com/phatnt199/lb-infra/blob/main/src/components/authenticate/views/pages/error.ejs)
 
 #### Enable OAuth2 - Client configuration
 
