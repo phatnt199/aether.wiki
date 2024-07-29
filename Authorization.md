@@ -12,7 +12,7 @@ Visual (\*) for the path is mentioned:
 
 ```
 .
-└── .src
+└── src
     └── controllers
         └── index.ts
         └── user.controller.ts

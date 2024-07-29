@@ -36,7 +36,7 @@ With this binding, application will have 4 default controller (`BaseAuthControll
 
 These endpoints required an implemetation of `IAuthService` (default key: `'services.UserService'`)
 
-Custom binding: [Rest configure options](https://github.com/phatnt199/lb-infra/blob/main/src/components/authenticate/types.ts#L23)
+[Rest configure options](https://github.com/phatnt199/lb-infra/blob/main/src/components/authenticate/types.ts#L23)
 
 ```ts
 this.bind<IAuthenticateRestOptions>(AuthenticateKeys.REST_OPTIONS).to({
@@ -92,6 +92,40 @@ class MyApplication extends DefaultRestApplication {
 For `/sign-in` endpoint, `clientId` parameter in request body is required!
 
 <hr>
+
+#### Customize OAuth2 Provider View
+
+With default binding, application will use internal `views` folder for rendering OAuth2 Auth Views.
+
+`Default: <lb-infra>/dist/components/authenticate/views`
+
+For customization, you can binding your own `views` folder by overriding env:
+
+`APP_ENV_OAUTH2_VIEW_FOLDER=<your_own_views_folder>`
+
+Required: 
+
+Customized `views` folders have to have 2 pages:
+
+.
+└── <your_own_views_folder>
+    └── pages
+        └── auth.ejs
+        └── error.ejs
+
+1. `auth.ejs` view:
+    - Required a form with action `<basePath>/oauth2/auth`
+    - 4 parameters: `username`, `password`, `token` and `redirectUrl`
+
+    Ps:
+    - GET controller will provide: `title`, `action` (form action), `c` (token) and `r` (redirectUrl) though `payload` object
+    [Default auth.ejs](https://github.com/phatnt199/lb-infra/blob/main/src/components/authenticate/views/pages/auth.ejs)
+
+2. `error.ejs`
+    - Required `message` only
+    
+    Ps:
+    [Default error.ejs](https://github.com/phatnt199/lb-infra/blob/main/src/components/authenticate/views/pages/error.ejs)
 
 #### Enable OAuth2 - Client configuration
 
