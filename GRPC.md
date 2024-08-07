@@ -21,14 +21,19 @@ message Account {
 }
 ```
 
-Generate .ts file with `protoc`
+Generate `.ts` file with `protoc`
 
 Required: `protoc-gen-ts` is installed
+
 Link: https://www.npmjs.com/package/protoc-gen-ts?activeTab=readme
+
+Run following command to generate `acccounts.ts` file
 
 ```sh
 protoc --ts_opt=unary_rpc_promise=true -I=<in_folder> --ts_out=<out_folder> accounts.proto
 ```
+
+Define GRPC Controller
 
 ```ts
 import {
@@ -53,7 +58,12 @@ export class GrpcAccountController extends BaseGrpcController {
 }
 ```
 
-[GRPC server options](https://github.com/phatnt199/lb-infra/blob/main/src/components/grpc/common/types.ts#L16)
+Note:
+
+> All methods in grpc controller must be decorated with @grpcMethod({ proto: "<proto_file>", service: "<service_name>" })
+> [GRPC server options](https://github.com/phatnt199/lb-infra/blob/main/src/components/grpc/common/types.ts#L16)
+
+Define `GrpcServerComponent` in application
 
 ```ts
 class MyApplication extends DefaultRestApplication {
