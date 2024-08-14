@@ -97,22 +97,29 @@ class MyApplication extends DefaultRestApplication {
 
 ```ts
 import * as grpc from "@grpc/grpc-js";
-import * as grpcLoader from "@grpc/proto-loader";
-import { join } from "path";
+import { GrpcClient } from "@tanphat199/lb-infra";
+import {
+  AccountNumberRequest,
+  AccountServiceClient,
+} from "./models/protos/generated/accounts";
 
 export default () => {
-  const accountProto = grpcLoader.loadSync("<proto_folder>/accounts.proto");
-  const accountDef = grpc.loadPackageDefinition(accountProto);
-
-  const AccountService =
-    accountDef.AccountService as grpc.ServiceClientConstructor;
-  const client = new AccountService(
-    "<server_host>:<server_port>",
-    grpc.credentials.createInsecure(),
-  );
-
-  client.find({ accountNumber: "1234" }, (error: any, response: any) => {
-    console.log(error, response);
+  const accountServiceClient = GrpcClient.fromServiceClient({
+    serviceClass: AccountServiceClient,
+    address: "<server_host>:<server_port>",
+    credentials: grpc.credentials.createInsecure(),
+    onClientReady: ({ client }) => {
+      console.log("[onClientReady] Client: %s | READY", client);
+    },
   });
+
+  accountServiceClient.client
+    .find(new AccountNumberRequest({ accountNumber: "1234" }))
+    .then((rs) => {
+      console.log(rs.toObject());
+    })
+    .catch((error) => {
+      console.error(error);
+    });
 };
 ```

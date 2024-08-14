@@ -12,6 +12,7 @@
 - [Authorization](https://github.com/phatnt199/lb-infra/wiki/Authorization)
 - [Migration](https://github.com/phatnt199/lb-infra/wiki/Migration)
 - [Socket](https://github.com/phatnt199/lb-infra/wiki/Socket)
+- [GRPC](https://github.com/phatnt199/lb-infra/wiki/GRPC)
 
 ## Contribution Guidelines
 
