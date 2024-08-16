@@ -1,6 +1,6 @@
 ## This component's based on [@grpc/grpc-js](https://www.npmjs.com/package/@grpc/grpc-js) library!
 
-#### Example
+#### Example proto file
 
 Proto file: `accounts.proto`
 
@@ -23,15 +23,15 @@ message Account {
 
 Generate `.ts` file with `protoc`
 
-Required: `protoc-gen-ts` is installed
-
-Link: https://www.npmjs.com/package/protoc-gen-ts?activeTab=readme
+Required: `protoc-gen-ts` [protoc-gen-ts Reference](https://www.npmjs.com/package/protoc-gen-ts?activeTab=readme) is installed. Simply run `npm install -g protoc-gen-ts`
 
 Run following command to generate `acccounts.ts` file
 
 ```sh
 protoc --ts_opt=unary_rpc_promise=true -I=<in_folder> --ts_out=<out_folder> accounts.proto
 ```
+
+#### 1. GRPC Server
 
 Define GRPC Controller
 
@@ -43,6 +43,7 @@ import {
 import { BaseGrpcController, grpcMethod, sleep } from "@tanphat199/lb-infra";
 
 export class GrpcAccountController extends BaseGrpcController {
+  // inject required services/repositories here
   constructor() {
     super({ scope: GrpcAccountController.name });
   }
@@ -93,7 +94,9 @@ class MyApplication extends DefaultRestApplication {
 
 ```
 
-#### Test GRPC Request
+#### 2. GRPC Client
+
+##### Using with original GrpcClient
 
 ```ts
 import * as grpc from "@grpc/grpc-js";
@@ -122,4 +125,55 @@ export default () => {
       console.error(error);
     });
 };
+```
+
+##### Using with original GrpcRepository
+
+Define GRPC Repository
+
+```ts
+import { AccountServiceClient } from "@/models/protos/generated/accounts";
+import { GrpcDataSource, GrpcRepository } from "@tanphat199/lb-infra";
+import * as grpc from "@grpc/grpc-js";
+
+export class GrpcAccountRepository extends GrpcRepository<AccountServiceClient> {
+  constructor() {
+    const dataSource = new GrpcDataSource({
+      dsConfig: {
+        host: "127.0.0.1",
+        port: 1199,
+        credentials: grpc.credentials.createInsecure(),
+        serviceClassResolver: () => AccountServiceClient,
+      },
+    });
+
+    super({ scope: GrpcAccountRepository.name, dataSource });
+  }
+}
+```
+
+Using GRPC Repository
+
+```ts
+import { AccountNumberRequest } from "@/models/protos/generated/accounts";
+import { GrpcAccountRepository } from "@/repositories";
+import { LifeCycleObserver, inject } from "@loopback/core";
+import { BaseComponent } from "@tanphat199/lb-infra";
+
+export class TestComponent extends BaseComponent implements LifeCycleObserver {
+  constructor(
+    @inject("repositories.GrpcAccountRepository")
+    private grpcAccountRepository: GrpcAccountRepository,
+  ) {
+    super({ scope: TestComponent.name });
+  }
+
+  async init() {
+    const rs = await this.grpcAccountRepository
+      .getServiceClient() // NOTICE: all methods have to be called through service client
+      .find(new AccountNumberRequest({ accountNumber: "1234" }));
+
+    console.log(rs.toObject());
+  }
+}
 ```
