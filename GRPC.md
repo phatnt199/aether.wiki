@@ -1,6 +1,6 @@
 ## This component's based on [@grpc/grpc-js](https://www.npmjs.com/package/@grpc/grpc-js) library!
 
-#### Example proto file
+### Example proto file
 
 Proto file: `accounts.proto`
 
@@ -31,7 +31,7 @@ Run following command to generate `acccounts.ts` file
 protoc --ts_opt=unary_rpc_promise=true -I=<in_folder> --ts_out=<out_folder> accounts.proto
 ```
 
-#### 1. GRPC Server
+### 1. GRPC Server
 
 Define GRPC Controller
 
@@ -94,9 +94,9 @@ class MyApplication extends DefaultRestApplication {
 
 ```
 
-#### 2. GRPC Client
+### 2. GRPC Client
 
-##### Using with original GrpcClient
+#### 2.1 Using with original GrpcClient
 
 ```ts
 import * as grpc from "@grpc/grpc-js";
@@ -127,7 +127,7 @@ export default () => {
 };
 ```
 
-##### Using with original GrpcRepository
+#### 2.2 Using with original GrpcRepository
 
 Define GRPC Repository
 
@@ -150,6 +150,28 @@ export class GrpcAccountRepository extends GrpcRepository<AccountServiceClient> 
     super({ scope: GrpcAccountRepository.name, dataSource });
   }
 }
+```
+
+Declare GRPC Repository in application
+
+```ts
+class MyApplication extends DefaultRestApplication {
+  ...
+
+  configureRepositories() {
+    this.repository(GrpcAccountRepository);
+  }
+
+  preConfigure() {
+    ...
+
+    // Repositories
+    this.configureRepositories();
+  }
+
+  ...
+}
+
 ```
 
 Using GRPC Repository
