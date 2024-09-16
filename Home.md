@@ -12,7 +12,7 @@
 - [Authorization](https://github.com/phatnt199/lb-infra/wiki/Authorization)
 - [Migration](https://github.com/phatnt199/lb-infra/wiki/Migration)
 - [Socket](https://github.com/phatnt199/lb-infra/wiki/Socket)
-- [CrashReport](https://github.com/phatnt199/lb-infra/wiki/CrashReport)
+- [Crash Report](https://github.com/phatnt199/lb-infra/wiki/Crash%20Report)
 - [GRPC](https://github.com/phatnt199/lb-infra/wiki/GRPC)
 
 ## Contribution Guidelines
