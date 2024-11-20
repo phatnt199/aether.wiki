@@ -10,6 +10,7 @@
 - [Application](https://github.com/phatnt199/lb-infra/wiki/Application)
 - [Authentication](https://github.com/phatnt199/lb-infra/wiki/Authentication)
 - [Authorization](https://github.com/phatnt199/lb-infra/wiki/Authorization)
+- [Controller](https://github.com/phatnt199/node-infra/wiki/Controller)
 - [Migration](https://github.com/phatnt199/lb-infra/wiki/Migration)
 - [Socket](https://github.com/phatnt199/lb-infra/wiki/Socket)
 - [Crash Report](https://github.com/phatnt199/lb-infra/wiki/Crash%20Report)
