@@ -207,6 +207,8 @@ export class NoteController extends Controller {
 }
 ``````
 
+Define CRUD Controller With Repository Options: [REF](https://github.com/phatnt199/node-infra/blob/main/src/base/controllers/crud.controller.ts#L26)
+
 After defining all controllers, your application will have all necessary controller endpoints.
 
 Example: 
@@ -220,8 +222,8 @@ PATCH       /notes
 
 PUT         /notes/{id}
 PATCH       /notes/{id}
-GET         /notes{id}
-DELETE      /notes{id}
+GET         /notes/{id}
+DELETE      /notes/{id}
 ```
 
 _Note:_
@@ -286,6 +288,8 @@ const CRUDController = defineServiceCrudController({
 export class NoteController extends CRUDController {}
 ```
 
+Define CRUD Controller With Service Options: [REF](https://github.com/phatnt199/node-infra/blob/main/src/base/controllers/service-crud.controller.ts#L26)
+
 Similar to `defineCrudController`, all necessary endpoints will available in your application after using `defineServiceCrudController`.
 
 _Note:_
@@ -329,6 +333,8 @@ export class UserNoteController extends Controller {
 }
 
 ```
+
+Define Relation CRUD Controller Options: [REF](https://github.com/phatnt199/node-infra/blob/main/src/base/controllers/relational.controller.ts#L14)
 
 After defining all controllers, your application will have all necessary controller endpoints for relation.
 
