@@ -27,7 +27,7 @@ class MyApplication extends DefaultRestApplication {
 
 With this binding, application will have 4 default controller (`BaseAuthController`) authentication endpoints:
 
-```
+```fs-path
 <base_path>/auth/who-am-i
 /base_path>/auth/sign-up
 /base_path>/auth/sign-in
