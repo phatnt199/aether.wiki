@@ -1,7 +1,10 @@
 ## Instructions
 1. Define CRUD Controller 
-        1.1 with Repository
-        1.2 with Service
+    
+    1.1 with Repository
+    
+    1.2 with Service
+
 2. Define Relational CRUD Controller
 
 You can choose to define controller with Repository or Service depends on your demand!
@@ -17,7 +20,7 @@ You can choose to define controller with Repository or Service depends on your d
 
 ### Implementation: 
 
-Entities: 
+#### Entities: 
 
 ```ts
 @model({})
@@ -74,7 +77,7 @@ export interface INoteRelations {
 }
 ```
 
-Repositories:
+#### Repositories:
 
 ```ts
 export class UserRepository extends TzCrudRepository<User, IUserRelations> {
@@ -135,12 +138,14 @@ export class NoteRepository extends TzCrudRepository<Note, INoteRelations> {
 }
 ```
 
-Controllers:
+#### Controllers:
 
-1. Define CRUD Controller 
-        > 1.1 with repository
-            Require steps:
-            . Define CRUD Controller
+##### 1. Define CRUD Controller 
+
+###### 1.1 with repository
+
+Require steps:
+. Define CRUD Controller
 
 ```ts 
 const basePath = '/users';
@@ -222,10 +227,11 @@ DELETE      /notes{id}
 _Note:_
 By this way, in case you want to customize logic of 1 endpoint, you have to **re-define whole endpoint and implement endpoint business logic**!
 
-        > 1.2 with Service
-            Required steps:
-            . Define CRUD Service for Entity
-            . Define Service CRUD Controller
+###### 1.2 with Service
+
+Required steps:
+. Define CRUD Service for Entity
+. Define Service CRUD Controller
 
 Define CRUD Service for Entity
 ```ts
@@ -287,10 +293,10 @@ By this way, in case you want to customize logic of 1 endpoint, you have to **ov
 **NO NEED TO DECLARE AGAIN ENDPOINT!**
 
 
-2. Define Relational CRUD Controller
+##### 2. Define Relational CRUD Controller
 
-    Required steps:
-    . Define Relation CRUD Controller
+Required steps:
+. Define Relation CRUD Controller
 
 ```ts
 const basePath = '/users';
