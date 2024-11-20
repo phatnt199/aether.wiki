@@ -1,11 +1,10 @@
 ## Instructions
-1. Define CRUD Controller 
+1. [Define CRUD Controller](https://github.com/phatnt199/node-infra/wiki/Controller#controllers)
     
-    1.1 with Repository
-    
-    1.2 with Service
+    1.1 [with Repository](https://github.com/phatnt199/node-infra/wiki/Controller#11-with-repository)
+    1.2 [with Service](https://github.com/phatnt199/node-infra/wiki/Controller#12-with-service)
 
-2. Define Relational CRUD Controller
+2. [Define Relational CRUD Controller](https://github.com/phatnt199/node-infra/wiki/Controller#2-define-relational-crud-controller)
 
 You can choose to define controller with Repository or Service depends on your demand!
 
