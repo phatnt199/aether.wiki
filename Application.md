@@ -194,7 +194,7 @@ class MyApplication extends DefaultRestApplication {
   }
 
   configureServices() {
-    this.logger.info('[configureServices] Initializing application services...');
+    this.logger.info('[configureServices] Iniializing application services...');
     this.service(ServiceClass);
     ...
   }
@@ -315,4 +315,46 @@ const runApplication = async () => {
   logger.info(' Log folder: %s', logFolder);
   return app;
 };
+```
+
+#### Custom logger:
+
+```env
+APP_ENV_APPLICATION_NAME: log label
+
+# Should configure
+APP_ENV_LOGGER_FOLDER_PATH: output log folder
+
+# Extra configure (Optional)
+APP_ENV_LOGGER_DGRAM_HOST: forwared IP Address
+APP_ENV_LOGGER_DGRAM_PORT: forwared Port
+APP_ENV_LOGGER_DGRAM_LABEL: forwared log label 
+APP_ENV_LOGGER_DGRAM_LEVELS: levels allowed to send to forwared destination
+```
+
+Example env configs: 
+
+```env
+APP_ENV_APPLICATION_NAME=app_name
+
+APP_ENV_LOGGER_FOLDER_PATH=./logs
+
+APP_ENV_LOGGER_DGRAM_HOST=0.0.0.0
+APP_ENV_LOGGER_DGRAM_PORT=11111
+APP_ENV_LOGGER_DGRAM_LABEL=app_name
+APP_ENV_LOGGER_DGRAM_LEVELS=error,emerg
+```
+
+Default Log Levels:
+
+```Log Levels
+error:      1 - red
+alert:      1 - red
+emerg:      1 - red
+warn:       2 - yellow
+info:       3 - green
+http:       4 - magenta
+verbose:    5 - gray
+debug:      6 - blue
+silly:      7 - gray
 ```
