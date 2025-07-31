@@ -13,7 +13,8 @@
 - [Controller](https://github.com/phatnt199/node-infra/wiki/Controller)
 - [Migration](https://github.com/phatnt199/lb-infra/wiki/Migration)
 - [Socket](https://github.com/phatnt199/lb-infra/wiki/Socket)
-- [Crash Report](https://github.com/phatnt199/lb-infra/wiki/Crash%20Report)
+- [Worker Thread](https://github.com/phatnt199/lb-infra/wiki/WorkerThread)
+- [Crash Report](https://github.com/phatnt199/lb-infra/wiki/CrashReport)
 - [GRPC](https://github.com/phatnt199/lb-infra/wiki/GRPC)
 
 ## Contribution Guidelines
